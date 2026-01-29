@@ -1,0 +1,85 @@
+.account-list {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.account-list-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #edebe9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.account-list-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.account-table thead {
+  background-color: #f3f2f1;
+}
+
+.account-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #323130;
+  border-bottom: 2px solid #edebe9;
+}
+
+.account-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #edebe9;
+  font-size: 0.875rem;
+  color: #323130;
+}
+
+.account-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.account-table tbody tr:hover {
+  background-color: #f3f2f1;
+}
+
+.account-name {
+  font-weight: 600;
+  color: #0078d4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #605e5c;
+}
+
+.empty-state-icon {
+  margin-bottom: 1rem;
+  color: #c8c6c4;
+}
+
+@media (max-width: 768px) {
+  .account-table {
+    font-size: 0.8125rem;
+  }
+  
+  .account-table th,
+  .account-table td {
+    padding: 0.75rem 0.5rem;
+  }
+}

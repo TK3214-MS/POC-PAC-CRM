@@ -1,0 +1,13 @@
+{
+  "appId": "5b507a15-0a49-4a19-9617-d6f16e7a8dd1",
+  "appDisplayName": "POC PAC CRM",
+  "description": "Power Apps Code Apps CRM with Meeting Insights and Copilot Studio",
+  "environmentId": "1c94ed40-927f-ed68-8fc0-30a64e9b2b0f",
+  "buildPath": "dist",
+  "buildEntryPoint": "index.html",
+  "logoPath": "Default",
+  "localAppUrl": "http://localhost:3000/",
+  "region": "prod",
+  "connectionReferences": {},
+  "databaseReferences": {}
+}

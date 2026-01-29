@@ -1,0 +1,185 @@
+[
+  {
+    "customerId": "account-001",
+    "customerName": "株式会社コンテキスト",
+    "industry": "IT・ソフトウェア",
+    "annualRevenue": "5億円",
+    "employeeCount": 150,
+    "priority": "高",
+    "decisionSpeed": "早い",
+    "decisionSpeedScore": 9,
+    "keyContact": "田中一郎",
+    "contactPosition": "CTO",
+    "contactEmail": "tanaka@contoso.com",
+    "contactPhone": "03-1234-5678",
+    "lastCommunicationDate": "2026-01-20",
+    "lastCommunicationSummary": "新製品デモを実施。非常に興味を持っており、2月中の導入を検討中。予算確保済み。",
+    "needsAttention": false,
+    "needsAttentionReason": "",
+    "opportunities": [
+      {
+        "opportunityId": "opp-001",
+        "productName": "CRM Platform Enterprise",
+        "value": "2,000万円",
+        "stage": "提案",
+        "probability": 70,
+        "expectedCloseDate": "2026-02-15",
+        "nextAction": "契約書ドラフトの送付"
+      }
+    ],
+    "recentActivities": [
+      {
+        "date": "2026-01-20",
+        "type": "訪問",
+        "summary": "技術部門責任者との打ち合わせ。導入スケジュールを確認。"
+      },
+      {
+        "date": "2026-01-15",
+        "type": "オンライン会議",
+        "summary": "製品デモを実施。カスタマイズ要件をヒアリング。"
+      },
+      {
+        "date": "2026-01-10",
+        "type": "メール",
+        "summary": "見積書を送付。価格交渉を継続中。"
+      }
+    ],
+    "notes": "決断が早く、技術的な理解も深い。予算も確保されており、成約の可能性が高い最優先顧客。"
+  },
+  {
+    "customerId": "account-002",
+    "customerName": "ファブリカム株式会社",
+    "industry": "製造業",
+    "annualRevenue": "20億円",
+    "employeeCount": 500,
+    "priority": "高",
+    "decisionSpeed": "普通",
+    "decisionSpeedScore": 6,
+    "keyContact": "佐藤花子",
+    "contactPosition": "営業部長",
+    "contactEmail": "sato@fabrikam.com",
+    "contactPhone": "06-9876-5432",
+    "lastCommunicationDate": "2026-01-18",
+    "lastCommunicationSummary": "追加機能の要望をヒアリング。価格について再検討を依頼された。",
+    "needsAttention": true,
+    "needsAttentionReason": "価格交渉が長期化しており、競合他社も提案中。早急なフォローアップが必要。",
+    "opportunities": [
+      {
+        "opportunityId": "opp-002",
+        "productName": "Sales Automation Suite",
+        "value": "1,500万円",
+        "stage": "交渉",
+        "probability": 50,
+        "expectedCloseDate": "2026-03-31",
+        "nextAction": "価格調整案の提示"
+      }
+    ],
+    "recentActivities": [
+      {
+        "date": "2026-01-18",
+        "type": "オンライン会議",
+        "summary": "価格交渉。追加ディスカウントの検討を約束。"
+      },
+      {
+        "date": "2026-01-10",
+        "type": "訪問",
+        "summary": "現場視察。業務フロー改善の提案を実施。"
+      },
+      {
+        "date": "2026-01-05",
+        "type": "電話",
+        "summary": "初回提案後のフォローアップ。追加質問に回答。"
+      }
+    ],
+    "notes": "意思決定に複数部門が関与するため時間がかかる。競合がいるため、早急な対応が必要。"
+  },
+  {
+    "customerId": "account-003",
+    "customerName": "アドベンチャーワークス株式会社",
+    "industry": "小売・EC",
+    "annualRevenue": "10億円",
+    "employeeCount": 200,
+    "priority": "中",
+    "decisionSpeed": "遅い",
+    "decisionSpeedScore": 3,
+    "keyContact": "鈴木次郎",
+    "contactPosition": "情報システム部長",
+    "contactEmail": "suzuki@adventure-works.com",
+    "contactPhone": "03-5555-1234",
+    "lastCommunicationDate": "2026-01-05",
+    "lastCommunicationSummary": "初回提案。興味は示したが、社内稟議に時間がかかる見込み。",
+    "needsAttention": true,
+    "needsAttentionReason": "2週間以上連絡が途絶えている。フォローアップが必要。",
+    "opportunities": [
+      {
+        "opportunityId": "opp-003",
+        "productName": "Customer Analytics Pro",
+        "value": "800万円",
+        "stage": "初期調査",
+        "probability": 30,
+        "expectedCloseDate": "2026-06-30",
+        "nextAction": "社内稟議状況の確認"
+      }
+    ],
+    "recentActivities": [
+      {
+        "date": "2026-01-05",
+        "type": "オンライン会議",
+        "summary": "初回提案。製品デモを実施。"
+      },
+      {
+        "date": "2025-12-20",
+        "type": "メール",
+        "summary": "アポイント設定。課題のヒアリング。"
+      }
+    ],
+    "notes": "意思決定プロセスが長く、複数の承認が必要。長期的な関係構築が必要。"
+  },
+  {
+    "customerId": "account-004",
+    "customerName": "ノースウィンド商事株式会社",
+    "industry": "商社",
+    "annualRevenue": "30億円",
+    "employeeCount": 300,
+    "priority": "中",
+    "decisionSpeed": "早い",
+    "decisionSpeedScore": 8,
+    "keyContact": "高橋三郎",
+    "contactPosition": "経営企画室長",
+    "contactEmail": "takahashi@northwind.com",
+    "contactPhone": "03-7777-9999",
+    "lastCommunicationDate": "2026-01-27",
+    "lastCommunicationSummary": "ROI試算を提出。次回は経営層向けプレゼンを予定。",
+    "needsAttention": false,
+    "needsAttentionReason": "",
+    "opportunities": [
+      {
+        "opportunityId": "opp-004",
+        "productName": "Enterprise CRM Platform",
+        "value": "3,000万円",
+        "stage": "提案",
+        "probability": 60,
+        "expectedCloseDate": "2026-02-28",
+        "nextAction": "経営層向けプレゼンの実施"
+      }
+    ],
+    "recentActivities": [
+      {
+        "date": "2026-01-27",
+        "type": "オンライン会議",
+        "summary": "ROI試算の説明。追加質問に回答。"
+      },
+      {
+        "date": "2026-01-24",
+        "type": "訪問",
+        "summary": "現場ヒアリング。業務プロセスの詳細を確認。"
+      },
+      {
+        "date": "2026-01-21",
+        "type": "オンライン会議",
+        "summary": "製品デモ第2回。カスタマイズ要件を整理。"
+      }
+    ],
+    "notes": "トップダウンの意思決定体制で、決断が早い。経営層の承認が得られれば即決の可能性が高い。"
+  }
+]

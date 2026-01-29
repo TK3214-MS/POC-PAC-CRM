@@ -1,0 +1,178 @@
+.account-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.account-header {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.account-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.account-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.account-title h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #0078d4;
+  text-decoration: none;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #106ebe;
+}
+
+.account-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.account-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.account-info-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #605e5c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.account-info-value {
+  font-size: 0.9375rem;
+  color: #323130;
+}
+
+.section-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.comm-list {
+  list-style: none;
+}
+
+.comm-item {
+  padding: 1rem;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.comm-item:hover {
+  border-color: #0078d4;
+  box-shadow: 0 2px 4px rgba(0, 120, 212, 0.1);
+}
+
+.comm-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 0.75rem;
+}
+
+.comm-item-title {
+  font-weight: 600;
+  color: #242424;
+  font-size: 1rem;
+}
+
+.comm-item-date {
+  font-size: 0.75rem;
+  color: #605e5c;
+  white-space: nowrap;
+}
+
+.comm-item-content {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.comm-item-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.comm-item-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #605e5c;
+}
+
+.comm-item-text {
+  font-size: 0.875rem;
+  color: #323130;
+  line-height: 1.5;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #605e5c;
+}
+
+.empty-state-icon {
+  margin-bottom: 1rem;
+  color: #c8c6c4;
+}
+
+@media (max-width: 768px) {
+  .account-header {
+    padding: 1.5rem;
+  }
+  
+  .account-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

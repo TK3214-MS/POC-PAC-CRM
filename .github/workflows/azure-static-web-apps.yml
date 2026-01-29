@@ -1,0 +1,106 @@
+# ============================================================
+# このワークフローは Azure Static Web Apps へのデプロイ用です
+# 
+# 注意: Power Apps Code Apps への標準的なデプロイは 
+#       `pac code push` コマンドを使用します。
+# 
+# このワークフローを使用するのは以下の場合です:
+# - pac code push が使用できない環境
+# - Custom Page として外部ホスティングが必要な場合
+# - CI/CD による自動デプロイが必要な場合
+#
+# 詳細: DEPLOYMENT.md の「代替デプロイ方法」セクション
+# ============================================================
+
+name: Deploy to Azure Static Web Apps (Alternative)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  VITE_APP_NAME: POC PAC CRM
+  VITE_APP_VERSION: 1.0.0
+
+jobs:
+  build_and_deploy_job:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    name: Build and Deploy Job
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          submodules: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Create production env file
+        run: |
+          cat > .env.production << EOF
+          VITE_ENVIRONMENT_ID=${{ secrets.VITE_ENVIRONMENT_ID }}
+          VITE_APP_ID=${{ secrets.VITE_APP_ID }}
+          VITE_POWER_APPS_ENV_URL=${{ secrets.VITE_POWER_APPS_ENV_URL }}
+          VITE_POWERAPPS_BASE_URL=${{ secrets.VITE_POWERAPPS_BASE_URL }}
+          VITE_APP_NAME=${VITE_APP_NAME}
+          VITE_APP_VERSION=${VITE_APP_VERSION}
+          VITE_USE_MOCK_DATA=${{ secrets.VITE_USE_MOCK_DATA || 'false' }}
+          VITE_API_BASE_URL=${{ secrets.VITE_API_BASE_URL }}
+          VITE_API_TIMEOUT=30000
+          VITE_MEETING_INSIGHTS_ENABLED=true
+          VITE_MEETING_INSIGHTS_DAYS_BACK=30
+          VITE_ENTRA_CLIENT_ID=${{ secrets.VITE_ENTRA_CLIENT_ID }}
+          VITE_ENTRA_TENANT_ID=${{ secrets.VITE_ENTRA_TENANT_ID }}
+          VITE_ENTRA_REDIRECT_URI=${{ secrets.VITE_ENTRA_REDIRECT_URI }}
+          VITE_ENABLE_ANALYTICS=false
+          VITE_ENABLE_TELEMETRY=false
+          EOF
+
+      - name: Type check
+        run: pnpm type-check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build:prod
+
+      - name: Deploy to Azure Static Web Apps
+        id: deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: "upload"
+          app_location: "/"
+          api_location: ""
+          output_location: "dist"
+
+  close_pull_request_job:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    name: Close Pull Request Job
+    steps:
+      - name: Close Pull Request
+        id: closepullrequest
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: "close"
