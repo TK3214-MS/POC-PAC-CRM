@@ -45,6 +45,7 @@ const SUGGESTED_ACTIONS: SuggestedAction[] = [
 export const CopilotChatSidebar = ({ isOpen, onClose }: CopilotChatSidebarProps) => {
   const { user, isInitialized } = usePowerContext();
   const [iframeUrl, setIframeUrl] = useState<string>('');
+  const [error, setError] = useState<string | null>(null);
   const [showSuggestedActions, setShowSuggestedActions] = useState<boolean>(true);
 
 
@@ -52,41 +53,59 @@ export const CopilotChatSidebar = ({ isOpen, onClose }: CopilotChatSidebarProps)
   useEffect(() => {
     if (!isOpen) return;
     
+    // エラーをリセット
+    setError(null);
+    
     // Power Apps SDK の初期化を待つ
     if (!isInitialized) {
       console.log('⏳ Waiting for Power Apps SDK initialization...');
       return;
     }
 
-    // 接続文字列を iframe URL として使用
-    const connectionString = import.meta.env.VITE_COPILOT_CONNECTION_STRING || '';
-    
-    console.log('🔌 Copilot Studio iframe を初期化中...', { 
-      iframeUrl: connectionString,
-      user: user?.displayName 
-    });
+    try {
+      // 接続文字列を iframe URL として使用
+      const connectionString = import.meta.env.VITE_COPILOT_CONNECTION_STRING || '';
+      
+      if (!connectionString) {
+        throw new Error('VITE_COPILOT_CONNECTION_STRING が設定されていません');
+      }
+      
+      console.log('🔌 Copilot Studio iframe を初期化中...', { 
+        iframeUrl: connectionString,
+        user: user?.displayName 
+      });
 
-    // iframe URL として直接使用
-    setIframeUrl(connectionString);
+      // iframe URL として直接使用
+      
+      // サイドバーが開かれたら Suggested Actions を表示
+      setShowSuggestedActions(true);
+      setIframeUrl(connectionString);
+    } catch (err) {
+      console.error('❌ Copilot Studio 初期化エラー:', err);
+      setError(err instanceof Error ? err.message : '不明なエラーが発生しました');
+    }
     
-    // サイドバーが開かれたら Suggested Actions を表示
-    setShowSuggestedActions(true);
   }, [isOpen, isInitialized, user]);
 
   const handleSuggestedActionClick = (action: SuggestedAction) => {
-    // iframe に postMessage でプロンプトを送信（Copilot Studio が対応している場合）
-    const iframe = document.querySelector('.copilot-iframe') as HTMLIFrameElement;
-    if (iframe && iframe.contentWindow) {
-      iframe.contentWindow.postMessage({
-        type: 'USER_MESSAGE',
-        text: action.prompt
-      }, '*');
+    try {
+      // iframe に postMessage でプロンプトを送信（Copilot Studio が対応している場合）
+      const iframe = document.querySelector('.copilot-iframe') as HTMLIFrameElement;
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({
+          type: 'USER_MESSAGE',
+          text: action.prompt
+        }, '*');
+      }
+      
+      // Suggested Actions を非表示
+      setShowSuggestedActions(false);
+      
+      console.log('📤 Suggested action selected:', action.prompt);
+    } catch (err) {
+      console.error('❌ Suggested action エラー:', err);
+      setError('アクションの実行中にエラーが発生しました');
     }
-    
-    // Suggested Actions を非表示
-    setShowSuggestedActions(false);
-    
-    console.log('📤 Suggested action selected:', action.prompt);
   };
 
   if (!isOpen) return null;
@@ -147,12 +166,21 @@ export const CopilotChatSidebar = ({ isOpen, onClose }: CopilotChatSidebarProps)
 
         {/* Copilot Studio iframe (フル画面) */}
         <div className="copilot-iframe-container-fullscreen">
-          {iframeUrl ? (
+          {error ? (
+            <div className="copilot-error">
+              <p className="error-message">⚠️ {error}</p>
+              <button onClick={onClose} className="error-close-button">閉じる</button>
+            </div>
+          ) : iframeUrl ? (
             <iframe
               src={iframeUrl}
               title="Copilot Studio Chat"
               className="copilot-iframe"
               allow="microphone"
+              onError={() => {
+                console.error('❌ iframe ロードエラー');
+                setError('Copilot Studio の読み込みに失敗しました');
+              }}
             />
           ) : (
             <div className="copilot-loading">

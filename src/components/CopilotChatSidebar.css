@@ -203,6 +203,41 @@
   font-size: 14px;
 }
 
+/* エラー状態 */
+.copilot-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 24px;
+  max-width: 360px;
+}
+
+.error-message {
+  color: #d13438;
+  font-size: 14px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #fef0f0;
+  border: 1px solid #d13438;
+  border-radius: 6px;
+}
+
+.error-close-button {
+  background: #0078d4;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.error-close-button:hover {
+  background: #005a9e;
+}
+
 /* ローディング */
 .copilot-sidebar-loading {
   position: absolute;

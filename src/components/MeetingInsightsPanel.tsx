@@ -3,6 +3,7 @@ import { Calendar, User, CheckCircle } from 'lucide-react';
 import { MeetingInsight } from '../types';
 import { meetingInsightsService } from '../services/meetingInsightsService';
 import { format } from 'date-fns';
+import copilotImage from '../assets/Copilot.jpeg';
 import './MeetingInsightsPanel.css';
 
 interface MeetingInsightsPanelProps {
